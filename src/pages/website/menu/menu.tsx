@@ -11,10 +11,13 @@ import { toSlug } from '../../../utils/slugify';
 import ClosedBar from '../../../components/ClosedBar/ClosedBar';
 import ClosingSoonBar from '../../../components/ClosingSoonBar/ClosingSoonBar';
 import type { MenuItem } from '../../../types';
+import { buildStaticMenuPayload } from '../../../utils/staticMenuTransformer';
 
 import PageBg from '../../../components/pageBg/PageBg';
 import PageBanner from '../../../components/pageBanner/PageBanner';
 import { BANNER_IMAGES } from '../../../components/pageBanner/bannerImages';
+
+const staticMenuPayload = buildStaticMenuPayload();
 
 function Menu() {
   const dispatch = useDispatch();
@@ -35,7 +38,7 @@ function Menu() {
     activeId,
     filterRef, pillsRef, sectionRefs,
     scrollToSection,
-  } = useMenuData('Pickup', { availableNow });
+  } = useMenuData('Pickup', { availableNow, initialData: staticMenuPayload });
 
   // ── Scroll to section from URL param on initial load ─────────────────
   useEffect(() => {

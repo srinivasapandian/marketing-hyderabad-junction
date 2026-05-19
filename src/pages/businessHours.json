@@ -1,0 +1,22 @@
+{
+  "businessHours": {
+    "store": {
+      "Monday": { "open": "11:00 AM", "close": "11:30 PM" },
+      "Tuesday": { "open": "11:00 AM", "close": "11:30 PM" },
+      "Wednesday": { "open": "11:00 AM", "close": "11:30 PM" },
+      "Thursday": { "open": "11:00 AM", "close": "12:00 AM" },
+      "Friday": { "open": "11:00 AM", "close": "12:00 AM" },
+      "Saturday": { "open": "11:00 AM", "close": "10:30 PM" },
+      "Sunday": { "open": "11:00 AM", "close": "11:30 PM" }
+    },
+    "online": {
+      "Monday": { "open": "11:00 AM", "close": "11:05 PM" },
+      "Tuesday": { "open": "11:00 AM", "close": "11:05 PM" },
+      "Wednesday": { "open": "11:00 AM", "close": "11:05 PM" },
+      "Thursday": { "open": "11:00 AM", "close": "11:35 PM" },
+      "Friday": { "open": "11:00 AM", "close": "11:35 PM" },
+      "Saturday": { "open": "11:00 AM", "close": "10:05 PM" },
+      "Sunday": { "open": "11:00 AM", "close": "11:05 PM" }
+    }
+  }
+}

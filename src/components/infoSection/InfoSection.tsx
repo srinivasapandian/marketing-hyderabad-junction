@@ -1,51 +1,29 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useSelector } from 'react-redux';
 import './InfoSection.css';
-import type { RootState, WorkingHour } from '../../types';
+import businessHoursJson from '../../pages/businessHours.json';
 
 const DAY_ORDER = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-function formatHourTime(t: string): string {
-  if (!t) return '';
-  const [h, m] = t.split(':').map(Number);
-  const date = new Date();
-  date.setHours(h, m, 0, 0);
-  return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-}
+type JsonDayHours = { open: string; close: string };
+type JsonHoursMap = Record<string, JsonDayHours>;
 
-function buildHoursDisplay(hours: WorkingHour[]): { day: string; time: string }[] {
-  const map: Record<string, WorkingHour> = {};
-  hours.forEach((h) => { map[h.weekday] = h; });
-
+function buildHoursFromJson(hours: JsonHoursMap): { day: string; time: string }[] {
   return DAY_ORDER.map((day) => {
-    const entry = map[day];
-    if (!entry || String(entry.isEnabled) === '0') {
-      return { day, time: 'Closed' };
-    }
-    return {
-      day,
-      time: `${formatHourTime(entry.openingTime)} – ${formatHourTime(entry.closingTime)}`,
-    };
+    const entry = hours[day];
+    if (!entry) return { day, time: 'Closed' };
+    return { day, time: `${entry.open} – ${entry.close}` };
   });
 }
 
+const staticStoreRows = buildHoursFromJson(businessHoursJson.businessHours.store as JsonHoursMap);
+const staticOnlineRows = buildHoursFromJson(businessHoursJson.businessHours.online as JsonHoursMap);
+
 export default function InfoSection() {
-  const slugData = useSelector((s: RootState) => s.slug.data);
   const [hoursTab, setHoursTab] = useState<'store' | 'online'>('store');
 
-  const storeHours  = slugData?.workingHours  as WorkingHour[] | undefined;
-  const onlineHours = slugData?.onlineWorkingHours as WorkingHour[] | undefined;
-
-  const hasHours = (storeHours && storeHours.length > 0) || (onlineHours && onlineHours.length > 0);
-
-  const activeHours = hoursTab === 'store'
-    ? (storeHours  ?? onlineHours ?? [])
-    : (onlineHours ?? storeHours  ?? []);
-
-  const rows = hasHours ? buildHoursDisplay(activeHours) : null;
-
-  const showToggle = storeHours && storeHours.length > 0 && onlineHours && onlineHours.length > 0;
+  const rows = hoursTab === 'store' ? staticStoreRows : staticOnlineRows;
+  const showToggle = true;
 
   return (
     <section className="info" id="contact">

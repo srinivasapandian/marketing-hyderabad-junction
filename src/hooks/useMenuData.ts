@@ -7,6 +7,7 @@ import type { RootState, MenuItem, Category, GroupedCategory, SubCategoryGroup }
 interface UseMenuDataOptions {
   availableNow?: boolean;
   searchQuery?: string;
+  initialData?: Parameters<typeof transformMenuResponse>[0];
 }
 
 interface UseMenuDataReturn {
@@ -31,14 +32,21 @@ interface UseMenuDataReturn {
  * @param orderType  - 'Pickup' | 'Delivery' (default: 'Pickup')
  */
 export function useMenuData(orderType: string = 'Pickup', options: UseMenuDataOptions = {}): UseMenuDataReturn {
-  const { availableNow = false, searchQuery = '' } = options || {};
+  const { availableNow = false, searchQuery = '', initialData } = options || {};
+  const isStatic = Boolean(initialData);
   const dispatch = useDispatch();
-  const { data: rawMenuData, loading, error, orderType: cachedOrderType } = useSelector((state: RootState) => state.menu);
+  const { data: rawMenuData, loading: reduxLoading, error, orderType: cachedOrderType } = useSelector((state: RootState) => state.menu);
+
+  const loading = isStatic ? false : reduxLoading;
 
   // ── Transform raw API response → UI-ready shape ─────────────────────
   const menuData = useMemo(
-    () => (rawMenuData ? transformMenuResponse(rawMenuData as Parameters<typeof transformMenuResponse>[0]) : null),
-    [rawMenuData]
+    () => {
+      const source = isStatic ? initialData! : rawMenuData;
+      return source ? transformMenuResponse(source as Parameters<typeof transformMenuResponse>[0]) : null;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rawMenuData, isStatic, initialData]
   );
 
   const categories = menuData?.categories || [];
@@ -139,11 +147,12 @@ export function useMenuData(orderType: string = 'Pickup', options: UseMenuDataOp
   const intersectingRef = useRef<Set<string>>(new Set());
   const programmaticRef = useRef<boolean>(false);
 
-  // ── Fetch menu on mount (skip if data already cached for same order type) ──
+  // ── Fetch menu on mount (skip if static data provided or already cached) ──
   useEffect(() => {
+    if (isStatic) return;
     if (rawMenuData && cachedOrderType === orderType) return;
     dispatch(getMenuRequest(orderType));
-  }, [dispatch, orderType, rawMenuData, cachedOrderType]);
+  }, [dispatch, orderType, rawMenuData, cachedOrderType, isStatic]);
 
   // ── Set initial active pill once data loads ──────────────────────────
   useEffect(() => {
