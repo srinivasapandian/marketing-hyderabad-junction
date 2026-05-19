@@ -2,15 +2,9 @@ import { useRef, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import deliveryIcon from '../../assets/svg/delivery.svg';
-import placeholderImg from '../../assets/placeHolderMedia.jpg';
 import './OrderingBar.css';
 import type { OrderType, RootState, MenuItem, Category } from '../../types';
 import { toSlug } from '../../utils/slugify';
-
-const MEDIA_CDN = (import.meta.env.VITE_IMAGE_URL as string)?.replace(/\/$/, '') ?? '';
-const getExt = (mimeType = '') => mimeType.split('/')[1] || 'jpg';
-const getImageUrl = (img?: string | null, type?: string | null) =>
-  img ? `${MEDIA_CDN}/${img}.${getExt(type ?? '')}` : null;
 
 interface OrderingBarProps {
   orderType: OrderType;
@@ -186,7 +180,6 @@ function OrderingBar({
               {suggestions.length > 0 ? (
                 suggestions.map((item) => {
                   const itemId = String(item.id ?? item.itemId ?? '');
-                  const imgSrc = getImageUrl(item.itemImage, item.itemType);
                   return (
                     <button
                       key={itemId}
@@ -194,7 +187,6 @@ function OrderingBar({
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => handleSuggestionClick(item)}
                     >
-                      <img src={imgSrc || placeholderImg} alt={item.itemName} className="ob-suggestion-img" onError={(e) => { (e.currentTarget as HTMLImageElement).src = placeholderImg; }} />
                       <span className="ob-suggestion-name">{item.itemName}</span>
                     </button>
                   );
