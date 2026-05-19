@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import './menu.css';
@@ -58,20 +58,44 @@ function Menu() {
     scrollToSection(catId);
   }, [scrollToSection]);
 
-  // ── Search suggestion click → find item's category and scroll to it
+  // ── Flat item list for search suggestions (static data bypasses Redux store) ──
+  const allMenuItems = useMemo(() => {
+    const items: MenuItem[] = [];
+    Object.values(grouped).forEach((group) => {
+      items.push(...group.direct);
+      Object.values(group.subCategories).forEach((sub) => items.push(...sub.items));
+    });
+    return items;
+  }, [grouped]);
+
+  // ── Search suggestion click → scroll directly to that item card
   const handleSuggestionSelect = useCallback((item: MenuItem) => {
     const itemId = String(item.id ?? item.itemId ?? '');
-    const catEntry = Object.entries(grouped).find(([, group]) => {
-      if (group.direct.some((i) => String(i.id ?? i.itemId) === itemId)) return true;
-      return Object.values(group.subCategories).some((sub) =>
-        sub.items.some((i) => String(i.id ?? i.itemId) === itemId)
-      );
-    });
-    if (catEntry) {
-      scrollToSection(catEntry[0]);
-    }
     setSearchQuery('');
-  }, [grouped, scrollToSection]);
+
+    // Double rAF: let the dropdown close and DOM settle before measuring
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const card = document.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(itemId)}"]`);
+        if (!card) return;
+
+        const header    = document.querySelector<HTMLElement>('.header');
+        const obBar     = document.querySelector<HTMLElement>('.ob-wrap');
+        const catFilter = document.querySelector<HTMLElement>('.mn-filter-outer');
+        const offset =
+          (header?.offsetHeight    ?? 0) +
+          (obBar?.offsetHeight     ?? 0) +
+          (catFilter?.offsetHeight ?? 0) +
+          16;
+
+        const top = card.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+
+        card.classList.add('mic-highlight');
+        setTimeout(() => card.classList.remove('mic-highlight'), 1600);
+      });
+    });
+  }, []);
 
   return (
     <PageBg className="mn-page">
@@ -86,6 +110,7 @@ function Menu() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           hideOrderType
+          menuItems={allMenuItems}
           sectionCats={sectionCats}
           hasExclusive={hasExclusive}
           getCategoryCount={getCategoryCount}

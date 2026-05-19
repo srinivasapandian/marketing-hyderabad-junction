@@ -59,6 +59,7 @@ function MenuItemCard({ item }: MenuItemCardProps) {
   return (
     <div
       className={`mic-card-premium ${showOverlay ? 'mic-unavailable' : ''} ${!imageUrl ? 'mic-no-image' : ''}`}
+      data-item-id={String(item.id ?? item.itemId ?? '')}
     >
       {/* LEFT: Image Section */}
       {imageUrl && (

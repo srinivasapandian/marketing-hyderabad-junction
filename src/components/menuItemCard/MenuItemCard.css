@@ -12,6 +12,17 @@
   position: relative;
 }
 
+.mic-card-premium.mic-highlight {
+  outline: 2px solid #7b1c1c;
+  box-shadow: 0 0 0 4px rgba(123, 28, 28, 0.18);
+  animation: mic-highlight-pulse 1.5s ease-out forwards;
+}
+
+@keyframes mic-highlight-pulse {
+  0%   { box-shadow: 0 0 0 4px rgba(123, 28, 28, 0.35); }
+  100% { box-shadow: 0 0 0 0px rgba(123, 28, 28, 0); outline-color: transparent; }
+}
+
 /* Elegant and spacious padding for text-only menu cards */
 .mic-card-premium.mic-no-image {
   padding: 14px 20px;
