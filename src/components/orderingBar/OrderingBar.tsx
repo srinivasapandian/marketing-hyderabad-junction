@@ -22,6 +22,7 @@ interface OrderingBarProps {
   hideOrderType?: boolean;
   hideAvailableToggle?: boolean;
   onSuggestionSelect?: (item: MenuItem) => void;
+  menuItems?: MenuItem[];
   // Optional category dropdown props
   sectionCats?: Category[];
   hasExclusive?: boolean;
@@ -40,6 +41,7 @@ function OrderingBar({
   hideOrderType = false,
   hideAvailableToggle = false,
   onSuggestionSelect,
+  menuItems,
   sectionCats = [],
   hasExclusive = false,
   getCategoryCount,
@@ -47,7 +49,8 @@ function OrderingBar({
   activeId = '',
 }: OrderingBarProps) {
   const navigate  = useNavigate();
-  const allItems  = useSelector((s: RootState) => s.menu.data?.menu ?? []);
+  const reduxItems = useSelector((s: RootState) => s.menu.data?.menu ?? []);
+  const allItems = menuItems ?? reduxItems;
 
   const searchWrapRef  = useRef<HTMLDivElement>(null);
   const filterWrapRef  = useRef<HTMLDivElement>(null);
