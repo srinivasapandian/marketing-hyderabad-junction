@@ -1,4 +1,4 @@
-import { useState } from 'react';
+
 import { motion } from 'framer-motion';
 import './InfoSection.css';
 import businessHoursJson from '../../pages/businessHours.json';
@@ -16,14 +16,10 @@ function buildHoursFromJson(hours: JsonHoursMap): { day: string; time: string }[
   });
 }
 
-const staticStoreRows = buildHoursFromJson(businessHoursJson.businessHours.store as JsonHoursMap);
-const staticOnlineRows = buildHoursFromJson(businessHoursJson.businessHours.online as JsonHoursMap);
+const staticRows = buildHoursFromJson(businessHoursJson.businessHours as unknown as JsonHoursMap);
 
 export default function InfoSection() {
-  const [hoursTab, setHoursTab] = useState<'store' | 'online'>('store');
-
-  const rows = hoursTab === 'store' ? staticStoreRows : staticOnlineRows;
-  const showToggle = true;
+  const rows = staticRows;
 
   return (
     <section className="info" id="contact">
@@ -50,24 +46,7 @@ export default function InfoSection() {
         >
           <div className="info__hours-header">
             <p className="info__hours-label"><i className="fas fa-clock" /> Business Hours</p>
-            {showToggle && (
-              <div className="info__hours-toggle">
-                <button
-                  className={`info__hours-tab${hoursTab === 'store' ? ' active' : ''}`}
-                  onClick={() => setHoursTab('store')}
-                  type="button"
-                >
-                  Store
-                </button>
-                <button
-                  className={`info__hours-tab${hoursTab === 'online' ? ' active' : ''}`}
-                  onClick={() => setHoursTab('online')}
-                  type="button"
-                >
-                  Online
-                </button>
-              </div>
-            )}
+
           </div>
 
           <div className="info__hours-grid">

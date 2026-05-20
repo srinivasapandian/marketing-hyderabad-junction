@@ -261,7 +261,7 @@ function Home(_props: HomeProps) {
           <div className="hj-flavor-main-card"><img src={menu3} alt="Biryani platter" /></div>
           <h2>OUR PASSION FOR FLAVOR</h2>
           <p>
-            We bring the authentic taste of South Indian non-vegetarian cuisine to the USA.
+            We bring the authentic taste of Indian cuisine to the USA.
             Our chefs combine traditional recipes with fresh ingredients to create dishes that
             celebrate flavor, culture, and hospitality.
           </p>

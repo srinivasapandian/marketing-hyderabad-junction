@@ -1,217 +1,481 @@
 {
   "menu": [
     {
-      "category": "Biryani",
-      "subCategory": "Veg Biryani",
-      "items": [
-        { "name": "Veg Dum Biryani", "price": 15.99 },
-        { "name": "Paneer Biryani", "price": 16.99 }
-      ]
-    },
-    {
-      "category": "Biryani",
-      "subCategory": "Non Veg Biryani",
-      "items": [
-        { "name": "Chicken Dum Biryani", "price": 16.99 },
-        { "name": "Vijayawada Boneless Biryani", "price": 16.99 },
-        { "name": "Goat Dum Biryani", "price": 18.99 },
-        { "name": "Egg Biryani", "price": 14.99 }
-      ]
-    },
-    {
-      "category": "Pulao",
-      "subCategory": "Veg Pulao",
-      "items": [
-        { "name": "Gongura Pulao", "price": 15.99 },
-        { "name": "Paneer Pulao", "price": 16.99 },
-        { "name": "Gongura Paneer Pulao", "price": 16.99 },
-        { "name": "Kheema Pulao", "price": 15.99 }
-      ]
-    },
-    {
-      "category": "Pulao",
-      "subCategory": "Non Veg Pulao",
-      "items": [
-        { "name": "Chicken Fry Piece Pulao", "price": 16.99 },
-        { "name": "Gongura Chicken Pulao", "price": 16.99 },
-        { "name": "Goat Fry Piece Pulao", "price": 18.99 }
-      ]
-    },
-    {
-      "category": "Street Style",
-      "subCategory": "Fried Rice",
-      "items": [
-        { "name": "Veg Fried Rice", "price": 13.99 },
-        { "name": "Chicken Fried Rice", "price": 15.99 },
-        { "name": "Egg Fried Rice", "price": 14.99 }
-      ]
-    },
-    {
-      "category": "Street Style",
-      "subCategory": "Noodles",
-      "items": [
-        { "name": "Veg Noodles", "price": 13.99 },
-        { "name": "Chicken Noodles", "price": 15.99 },
-        { "name": "Egg Noodles", "price": 14.99 }
-      ]
-    },
-    {
       "category": "Appetizers",
       "subCategory": "Veg Appetizers",
       "items": [
-        { "name": "Paneer 65", "price": 12.99 },
-        { "name": "Gobi 65", "price": 11.99 },
-        { "name": "Gobi Manchurian", "price": 11.99 }
+        {
+          "name": "Paneer 65",
+          "price": 12.99
+        },
+        {
+          "name": "Gobi 65",
+          "price": 11.99
+        },
+        {
+          "name": "Gobi Manchurian",
+          "price": 11.99
+        }
       ]
     },
     {
       "category": "Appetizers",
       "subCategory": "Non Veg Appetizers",
       "items": [
-        { "name": "Chicken 65", "price": 13.99 },
-        { "name": "Chilli Chicken", "price": 13.99 },
-        { "name": "Chicken Manchuria", "price": 13.99 },
-        { "name": "Chicken Majestic", "price": 13.99 },
-        { "name": "Chicken Pepper Fry", "price": 13.99 },
-        { "name": "Goat Ghee Roast Fry", "price": 17.99 },
-        { "name": "Goat Pepper Fry", "price": 17.99 },
-        { "name": "Shrimp 65", "price": 15.99 },
-        { "name": "Chilli Shrimp", "price": 15.99 },
-        { "name": "Shrimp Majestic", "price": 15.99 },
-        { "name": "Chilli Egg", "price": 12.99 },
-        { "name": "Mix Non Veg Kebab", "price": 15.99 }
-      ]
-    },
-    {
-      "category": "Curries",
-      "subCategory": "Veg Curries",
-      "items": [
-        { "name": "Paneer Butter Masala", "price": 15.99 },
-        { "name": "Paneer Tikka Masala", "price": 15.99 },
-        { "name": "Gongura Paneer", "price": 15.99 },
-        { "name": "Kadai Paneer", "price": 15.99 },
-        { "name": "Navratan Kurma", "price": 14.99 },
-        { "name": "Vegetable Curry", "price": 13.99 },
-        { "name": "Dal Tadka", "price": 13.99 },
-        { "name": "Dal Makhani", "price": 13.99 }
-      ]
-    },
-    {
-      "category": "Curries",
-      "subCategory": "Non Veg Curries",
-      "items": [
-        { "name": "Chicken Tikka Masala", "price": 14.99 },
-        { "name": "Butter Chicken", "price": 14.99 },
-        { "name": "Hyderabad Chicken Masala", "price": 14.99 },
-        { "name": "Guntur Chicken", "price": 14.99 },
-        { "name": "Gongura Chicken", "price": 14.99 },
-        { "name": "Chicken Chettinad", "price": 16.99 },
-        { "name": "Kadai Ginger Chicken", "price": 14.99 },
-        { "name": "Hyderabad Goat Masala", "price": 17.99 },
-        { "name": "Goat Chettinad", "price": 17.99 },
-        { "name": "Kadai Goat", "price": 17.99 },
-        { "name": "Egg Masala Curry", "price": 13.99 },
-        { "name": "Egg Burji", "price": 13.99 }
-      ]
-    },
-    {
-      "category": "Dosa",
-      "subCategory": "Veg Dosa",
-      "items": [
-        { "name": "Plain Dosa", "price": 10.99 },
-        { "name": "Onion Dosa", "price": 11.99 },
-        { "name": "Masala Dosa", "price": 11.99 },
-        { "name": "Ghee Karam Dosa", "price": 11.99 }
-      ]
-    },
-    {
-      "category": "Dosa",
-      "subCategory": "Non Veg Dosa",
-      "items": [
-        { "name": "Chicken Dosa", "price": 13.99 },
-        { "name": "Egg Dosa", "price": 13.99 }
+        {
+          "name": "Chicken 65",
+          "price": 13.99
+        },
+        {
+          "name": "Chilli Chicken",
+          "price": 13.99
+        },
+        {
+          "name": "Chicken Manchuria",
+          "price": 13.99
+        },
+        {
+          "name": "Chicken Majestic",
+          "price": 13.99
+        },
+        {
+          "name": "Chicken Pepper Fry",
+          "price": 13.99
+        },
+        {
+          "name": "Goat Ghee Roast Fry",
+          "price": 17.99
+        },
+        {
+          "name": "Goat Pepper Fry",
+          "price": 17.99
+        },
+        {
+          "name": "Shrimp 65",
+          "price": 15.99
+        },
+        {
+          "name": "Chilli Shrimp",
+          "price": 15.99
+        },
+        {
+          "name": "Shrimp Majestic",
+          "price": 15.99
+        },
+        {
+          "name": "Chilli Egg",
+          "price": 12.99
+        },
+        {
+          "name": "Mix Non Veg Kebab",
+          "price": 15.99
+        }
       ]
     },
     {
       "category": "Chaat",
       "subCategory": "Chaat",
       "items": [
-        { "name": "Pani Puri", "price": 7.99 },
-        { "name": "Dahi Puri", "price": 7.99 },
-        { "name": "Sev Puri", "price": 7.99 },
-        { "name": "Ragada Chat", "price": 7.99 },
-        { "name": "Chole Bature", "price": 11.99 },
-        { "name": "Poori Bhaji", "price": 11.99 }
-      ]
-    },
-    {
-      "category": "Tandoori",
-      "subCategory": "Veg Tandoori",
-      "items": [
-        { "name": "Paneer Tikka", "price": 13.99 }
-      ]
-    },
-    {
-      "category": "Tandoori",
-      "subCategory": "Non Veg Tandoori",
-      "items": [
-        { "name": "Chicken Tikka", "price": 13.99 },
-        { "name": "Chicken Tandoori", "price": 8.99 },
-        { "name": "Chicken Malai Kebab", "price": 14.99 },
-        { "name": "Sizzling Prawns", "price": 15.99 }
-      ]
-    },
-    {
-      "category": "Breads",
-      "subCategory": "Breads",
-      "items": [
-        { "name": "Plain Naan/Butter", "price": 2.49 },
-        { "name": "Garlic Naan", "price": 2.99 },
-        { "name": "Bullet Naan", "price": 3.49 },
-        { "name": "Tandoori Roti", "price": 2.99 }
-      ]
-    },
-    {
-      "category": "Drinks",
-      "subCategory": "Drinks",
-      "items": [
-        { "name": "Mango Lassi", "price": 5.99 },
-        { "name": "Water", "price": 0.99 },
-        { "name": "Soft Drinks", "price": 1.99 }
-      ]
-    },
-    {
-      "category": "Desserts",
-      "subCategory": "Desserts",
-      "items": [
-        { "name": "Gulab Jamun", "price": 5.99 },
-        { "name": "Rasmalai", "price": 5.99 }
-      ]
-    },
-    {
-      "category": "Chai",
-      "subCategory": "Chai",
-      "items": [
-        { "name": "Masala Chai", "price": 1.99 }
-      ]
-    },
-    {
-      "category": "Kids Menu",
-      "subCategory": "Kids Menu",
-      "items": [
-        { "name": "French Fries", "price": 4.99 },
-        { "name": "Chicken Nuggets", "price": 6.99 },
-        { "name": "Chocolate Dosa", "price": 9.99 }
+        {
+          "name": "Pani Puri",
+          "price": 7.99
+        },
+        {
+          "name": "Dahi Puri",
+          "price": 7.99
+        },
+        {
+          "name": "Sev Puri",
+          "price": 7.99
+        },
+        {
+          "name": "Ragada Chat",
+          "price": 7.99
+        },
+        {
+          "name": "Chole Bature",
+          "price": 11.99
+        },
+        {
+          "name": "Poori Bhaji",
+          "price": 11.99
+        }
       ]
     },
     {
       "category": "Idly",
       "subCategory": "Idly",
       "items": [
-        { "name": "Idly (3 PCS)", "price": 6.99 },
-        { "name": "Sambar Idly", "price": 9.99 },
-        { "name": "Ghee Karam Idly", "price": 9.99 },
-        { "name": "Idly Vada Combo", "price": 9.99 }
+        {
+          "name": "Idly (3 PCS)",
+          "price": 6.99
+        },
+        {
+          "name": "Sambar Idly",
+          "price": 9.99
+        },
+        {
+          "name": "Ghee Karam Idly",
+          "price": 9.99
+        },
+        {
+          "name": "Idly Vada Combo",
+          "price": 9.99
+        }
+      ]
+    },
+    {
+      "category": "Dosa",
+      "subCategory": "Veg Dosa",
+      "items": [
+        {
+          "name": "Plain Dosa",
+          "price": 10.99
+        },
+        {
+          "name": "Onion Dosa",
+          "price": 11.99
+        },
+        {
+          "name": "Masala Dosa",
+          "price": 11.99
+        },
+        {
+          "name": "Ghee Karam Dosa",
+          "price": 11.99
+        }
+      ]
+    },
+    {
+      "category": "Dosa",
+      "subCategory": "Non Veg Dosa",
+      "items": [
+        {
+          "name": "Chicken Dosa",
+          "price": 13.99
+        },
+        {
+          "name": "Egg Dosa",
+          "price": 13.99
+        }
+      ]
+    },
+    {
+      "category": "Street Style",
+      "subCategory": "Fried Rice",
+      "items": [
+        {
+          "name": "Veg Fried Rice",
+          "price": 13.99
+        },
+        {
+          "name": "Chicken Fried Rice",
+          "price": 15.99
+        },
+        {
+          "name": "Egg Fried Rice",
+          "price": 14.99
+        }
+      ]
+    },
+    {
+      "category": "Street Style",
+      "subCategory": "Noodles",
+      "items": [
+        {
+          "name": "Veg Noodles",
+          "price": 13.99
+        },
+        {
+          "name": "Chicken Noodles",
+          "price": 15.99
+        },
+        {
+          "name": "Egg Noodles",
+          "price": 14.99
+        }
+      ]
+    },
+    {
+      "category": "Tandoori",
+      "subCategory": "Veg Tandoori",
+      "items": [
+        {
+          "name": "Paneer Tikka",
+          "price": 13.99
+        }
+      ]
+    },
+    {
+      "category": "Tandoori",
+      "subCategory": "Non Veg Tandoori",
+      "items": [
+        {
+          "name": "Chicken Tikka",
+          "price": 13.99
+        },
+        {
+          "name": "Chicken Tandoori",
+          "price": 8.99
+        },
+        {
+          "name": "Chicken Malai Kebab",
+          "price": 14.99
+        },
+        {
+          "name": "Sizzling Prawns",
+          "price": 15.99
+        }
+      ]
+    },
+    {
+      "category": "Curries",
+      "subCategory": "Veg Curries",
+      "items": [
+        {
+          "name": "Paneer Butter Masala",
+          "price": 15.99
+        },
+        {
+          "name": "Paneer Tikka Masala",
+          "price": 15.99
+        },
+        {
+          "name": "Gongura Paneer",
+          "price": 15.99
+        },
+        {
+          "name": "Kadai Paneer",
+          "price": 15.99
+        },
+        {
+          "name": "Navratan Kurma",
+          "price": 14.99
+        },
+        {
+          "name": "Vegetable Curry",
+          "price": 13.99
+        },
+        {
+          "name": "Dal Tadka",
+          "price": 13.99
+        },
+        {
+          "name": "Dal Makhani",
+          "price": 13.99
+        }
+      ]
+    },
+    {
+      "category": "Curries",
+      "subCategory": "Non Veg Curries",
+      "items": [
+        {
+          "name": "Chicken Tikka Masala",
+          "price": 14.99
+        },
+        {
+          "name": "Butter Chicken",
+          "price": 14.99
+        },
+        {
+          "name": "Hyderabad Chicken Masala",
+          "price": 14.99
+        },
+        {
+          "name": "Guntur Chicken",
+          "price": 14.99
+        },
+        {
+          "name": "Gongura Chicken",
+          "price": 14.99
+        },
+        {
+          "name": "Chicken Chettinad",
+          "price": 16.99
+        },
+        {
+          "name": "Kadai Ginger Chicken",
+          "price": 14.99
+        },
+        {
+          "name": "Hyderabad Goat Masala",
+          "price": 17.99
+        },
+        {
+          "name": "Goat Chettinad",
+          "price": 17.99
+        },
+        {
+          "name": "Kadai Goat",
+          "price": 17.99
+        },
+        {
+          "name": "Egg Masala Curry",
+          "price": 13.99
+        },
+        {
+          "name": "Egg Burji",
+          "price": 13.99
+        }
+      ]
+    },
+    {
+      "category": "Breads",
+      "subCategory": "Breads",
+      "items": [
+        {
+          "name": "Plain Naan/Butter",
+          "price": 2.49
+        },
+        {
+          "name": "Garlic Naan",
+          "price": 2.99
+        },
+        {
+          "name": "Bullet Naan",
+          "price": 3.49
+        },
+        {
+          "name": "Tandoori Roti",
+          "price": 2.99
+        }
+      ]
+    },
+    {
+      "category": "Biryani",
+      "subCategory": "Veg Biryani",
+      "items": [
+        {
+          "name": "Veg Dum Biryani",
+          "price": 15.99
+        },
+        {
+          "name": "Paneer Biryani",
+          "price": 16.99
+        }
+      ]
+    },
+    {
+      "category": "Biryani",
+      "subCategory": "Non Veg Biryani",
+      "items": [
+        {
+          "name": "Chicken Dum Biryani",
+          "price": 16.99
+        },
+        {
+          "name": "Vijayawada Boneless Biryani",
+          "price": 16.99
+        },
+        {
+          "name": "Goat Dum Biryani",
+          "price": 18.99
+        },
+        {
+          "name": "Egg Biryani",
+          "price": 14.99
+        }
+      ]
+    },
+    {
+      "category": "Pulao",
+      "subCategory": "Veg Pulao",
+      "items": [
+        {
+          "name": "Gongura Pulao",
+          "price": 15.99
+        },
+        {
+          "name": "Paneer Pulao",
+          "price": 16.99
+        },
+        {
+          "name": "Gongura Paneer Pulao",
+          "price": 16.99
+        },
+        {
+          "name": "Kheema Pulao",
+          "price": 15.99
+        }
+      ]
+    },
+    {
+      "category": "Pulao",
+      "subCategory": "Non Veg Pulao",
+      "items": [
+        {
+          "name": "Chicken Fry Piece Pulao",
+          "price": 16.99
+        },
+        {
+          "name": "Gongura Chicken Pulao",
+          "price": 16.99
+        },
+        {
+          "name": "Goat Fry Piece Pulao",
+          "price": 18.99
+        }
+      ]
+    },
+    {
+      "category": "Kids Menu",
+      "subCategory": "Kids Menu",
+      "items": [
+        {
+          "name": "French Fries",
+          "price": 4.99
+        },
+        {
+          "name": "Chicken Nuggets",
+          "price": 6.99
+        },
+        {
+          "name": "Chocolate Dosa",
+          "price": 9.99
+        }
+      ]
+    },
+    {
+      "category": "Desserts",
+      "subCategory": "Desserts",
+      "items": [
+        {
+          "name": "Gulab Jamun",
+          "price": 5.99
+        },
+        {
+          "name": "Rasmalai",
+          "price": 5.99
+        }
+      ]
+    },
+    {
+      "category": "Drinks",
+      "subCategory": "Drinks",
+      "items": [
+        {
+          "name": "Mango Lassi",
+          "price": 5.99
+        },
+        {
+          "name": "Water",
+          "price": 0.99
+        },
+        {
+          "name": "Soft Drinks",
+          "price": 1.99
+        }
+      ]
+    },
+    {
+      "category": "Chai",
+      "subCategory": "Chai",
+      "items": [
+        {
+          "name": "Masala Chai",
+          "price": 1.99
+        }
       ]
     }
   ]
