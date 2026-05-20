@@ -5,7 +5,7 @@ import type { RootState } from './types';
 import Header from './components/header/header';
 import InfoSection from './components/infoSection/InfoSection';
 import Footer from './components/footer/footer';
-import Home from './pages/website/home/Home';
+import Home from './reusable-component/home/Home';
 import Menu from './pages/website/menu/menu';
 import Ordering from './pages/ordering/ordering/ordering';
 import Contact from './pages/website/contact/contact';
@@ -50,7 +50,7 @@ function App(): React.JSX.Element {
   const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
   const isReservationEnabled = isReservationEnabledByBranch(slugData);
 
-  const openAuthModal  = () => setAuthModalOpen(true);
+  const openAuthModal = () => setAuthModalOpen(true);
   const closeAuthModal = () => setAuthModalOpen(false);
 
   useEffect(() => {
@@ -63,29 +63,29 @@ function App(): React.JSX.Element {
       <PromotionPopup />
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/"                                   element={<Home onSignInClick={openAuthModal} />} />
+          <Route path="/" element={<Home onSignInClick={openAuthModal} />} />
 
           {/* ── Menu ── */}
-          <Route path="/indian-restaurant-menu"             element={<Menu />} />
-          <Route path="/indian-restaurant-menu/:categorySlug"        element={<Navigate to="/" replace />} /> {/* <MenuCategoryRouter /> */}
+          <Route path="/indian-restaurant-menu" element={<Menu />} />
+          <Route path="/indian-restaurant-menu/:categorySlug" element={<Navigate to="/" replace />} /> {/* <MenuCategoryRouter /> */}
           <Route path="/indian-restaurant-menu/:categorySlug/:itemSlug" element={<Navigate to="/" replace />} /> {/* <ItemDetailPage /> */}
 
           {/* ── Ordering ── */}
-          <Route path={`/order-online/${LOCATION_SLUG}`}                          element={<Navigate to={`/order-online/${LOCATION_SLUG}/pickup`} replace />} />
-          <Route path={`/order-online/${LOCATION_SLUG}/:orderType`}             element={<Ordering />} />
+          <Route path={`/order-online/${LOCATION_SLUG}`} element={<Navigate to={`/order-online/${LOCATION_SLUG}/pickup`} replace />} />
+          <Route path={`/order-online/${LOCATION_SLUG}/:orderType`} element={<Ordering />} />
           <Route path={`/order-online/${LOCATION_SLUG}/:orderType/:categorySlug`} element={<Ordering />} />
 
           {/* ── Static pages ── */}
-          <Route path="/about-us"      element={<Navigate to="/#about" replace />} />
-          <Route path="/contact"       element={<Contact />} />
-          <Route path="/account"       element={<Navigate to="/" replace />} /> {/* <Account onSignInClick={openAuthModal} /> */}
-          <Route path="/cart"          element={<Navigate to="/" replace />} /> {/* <Cart onSignInClick={openAuthModal} /> */}
-          <Route path="/checkout"      element={<Navigate to="/" replace />} /> {/* <Checkout onSignInClick={openAuthModal} /> */}
-          <Route path="/orders"        element={<Navigate to="/" replace />} /> {/* <Orders onSignInClick={openAuthModal} /> */}
+          <Route path="/about-us" element={<Navigate to="/#about" replace />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/account" element={<Navigate to="/" replace />} /> {/* <Account onSignInClick={openAuthModal} /> */}
+          <Route path="/cart" element={<Navigate to="/" replace />} /> {/* <Cart onSignInClick={openAuthModal} /> */}
+          <Route path="/checkout" element={<Navigate to="/" replace />} /> {/* <Checkout onSignInClick={openAuthModal} /> */}
+          <Route path="/orders" element={<Navigate to="/" replace />} /> {/* <Orders onSignInClick={openAuthModal} /> */}
           <Route path="/order-tracking" element={<Navigate to="/" replace />} /> {/* <OrderTracking /> */}
-          <Route path="/favourites"     element={<Navigate to="/" replace />} /> {/* <Favourites /> */}
-          <Route path="/saved-address"  element={<Navigate to="/" replace />} /> {/* <SavedAddress onSignInClick={openAuthModal} /> */}
-          <Route path="/reservation"    element={<Navigate to="/" replace />} /> {/* {isReservationEnabled ? <ReservationPage /> : <Navigate to="/" replace />} */}
+          <Route path="/favourites" element={<Navigate to="/" replace />} /> {/* <Favourites /> */}
+          <Route path="/saved-address" element={<Navigate to="/" replace />} /> {/* <SavedAddress onSignInClick={openAuthModal} /> */}
+          <Route path="/reservation" element={<Navigate to="/" replace />} /> {/* {isReservationEnabled ? <ReservationPage /> : <Navigate to="/" replace />} */}
 
           {/* ── Terms & Policies ── */}
           <Route element={<PoliciesLayout />}>
@@ -95,13 +95,13 @@ function App(): React.JSX.Element {
           </Route>
 
           {/* ── Legacy redirects (backward compat) ── */}
-          <Route path="/about"                   element={<Navigate to="/#about" replace />} />
-          <Route path="/gallery"                 element={<Navigate to="/#gallery" replace />} />
-          <Route path="/menu"                    element={<Navigate to="/indian-restaurant-menu" replace />} />
-          <Route path="/menu/:categorySlug"      element={<Navigate to="/" replace />} /> {/* <Navigate to="/indian-restaurant-menu/:categorySlug" replace /> */}
-          <Route path="/ordering"                element={<Navigate to="/" replace />} /> {/* <Navigate to={`/order-online/${LOCATION_SLUG}/pickup`} replace /> */}
-          <Route path="/ordering/:orderType"     element={<Navigate to="/" replace />} /> {/* <Navigate to={`/order-online/${LOCATION_SLUG}/:orderType`} replace /> */}
-          <Route path="/item-detail"             element={<Navigate to="/" replace />} /> {/* <ItemDetailPage /> */}
+          <Route path="/about" element={<Navigate to="/#about" replace />} />
+          <Route path="/gallery" element={<Navigate to="/#gallery" replace />} />
+          <Route path="/menu" element={<Navigate to="/indian-restaurant-menu" replace />} />
+          <Route path="/menu/:categorySlug" element={<Navigate to="/" replace />} /> {/* <Navigate to="/indian-restaurant-menu/:categorySlug" replace /> */}
+          <Route path="/ordering" element={<Navigate to="/" replace />} /> {/* <Navigate to={`/order-online/${LOCATION_SLUG}/pickup`} replace /> */}
+          <Route path="/ordering/:orderType" element={<Navigate to="/" replace />} /> {/* <Navigate to={`/order-online/${LOCATION_SLUG}/:orderType`} replace /> */}
+          <Route path="/item-detail" element={<Navigate to="/" replace />} /> {/* <ItemDetailPage /> */}
         </Route>
       </Routes>
       <FloatingCart />

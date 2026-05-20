@@ -1,0 +1,106 @@
+/* ──────────────────────────────────────────
+   SERVICES
+────────────────────────────────────────── */
+
+.hj-services {
+  background: var(--white-color);
+  padding: 1rem 1.2rem 2.4rem;
+}
+
+.hj-services-grid {
+  width: min(100%, 1460px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  justify-items: center;
+}
+
+.hj-service-card {
+  position: relative;
+  background: var(--primary-card);
+  border-radius: 1rem;
+  box-shadow: 0 12px 18px rgba(0, 0, 0, 0.2);
+  padding: 0.85rem 1rem 0.95rem;
+  width: 250px;
+  height: 207px;
+  min-height: 207px;
+}
+
+.hj-service-card::before,
+.hj-service-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--primary-surface);
+}
+
+.hj-service-card::before {
+  left: -6px;
+}
+
+.hj-service-card::after {
+  right: -6px;
+}
+
+.hj-service-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 0.55rem;
+}
+
+.hj-service-card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--white-color);
+  font-family: var(--heading);
+  font-size: clamp(1rem, 1.3vw, 1.5rem);
+  font-weight: 500;
+}
+
+.hj-service-card p {
+  margin: 0;
+  color: var(--white-color);
+  font-family: var(--heading);
+  font-size: clamp(0.8rem, 0.95vw, 1rem);
+  line-height: 1.2;
+  max-width: 92%;
+}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────────── */
+
+@media (max-width: 1200px) {
+  .hj-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .hj-services-grid {
+    gap: 0.95rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hj-services {
+    padding: 0.8rem 0.8rem 1.6rem;
+  }
+
+  .hj-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hj-service-card {
+    width: 250px;
+    height: 207px;
+    min-height: 207px;
+    border-radius: 0.9rem;
+  }
+}
